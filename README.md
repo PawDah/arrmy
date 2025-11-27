@@ -15,6 +15,15 @@ Routes są zorganizowane w grupach, co ułatwia kontrolę dostępu i utrzymanie 
 
 ---
 
+## Wymagania
+
+- PHP >= 8.x  
+- Composer  
+- Git  
+- (Opcjonalnie) SQLite – nie wymaga instalacji serwera, bo baza jest plikowa  
+
+---
+
 ## Instalacja
 
 1. Sklonuj repozytorium:
@@ -28,23 +37,28 @@ Routes są zorganizowane w grupach, co ułatwia kontrolę dostępu i utrzymanie 
     composer install
     ```
 
-3. Skonfiguruj plik środowiskowy:
+3. Skonfiguruj plik środowiskowy dla SQLite:
     ```bash
     cp .env.example .env
-    # Edytuj .env korzystaj z slqlite oraz SUPER_SECRET_KEY dla middleware
-    Ustalenie SUPER_SECRET_KEY według własnego upodobania nalezy następnie w requestach wymagających autoryzacji wysyłać w nałówku
+    # w pliku .env ustaw:
+    DB_CONNECTION=sqlite
+    DB_DATABASE=./database/database.sqlite
+    SUPER_SECRET_KEY=twoj_super_tajny_klucz
     ```
 
-4. Utworz plik bazy danych oraz uruchom migracje bazy danych:
-  ```bash
+4. Utwórz plik bazy danych:
+    ```bash
     touch database/database.sqlite
+    ```
+
+5. Uruchom migracje:
+    ```bash
     php artisan migrate
     ```
 
 ---
 
 ## Uruchomienie
-
 1. Uruchom serwer developerski:
     ```bash
     php artisan serve
