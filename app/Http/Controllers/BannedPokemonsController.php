@@ -39,6 +39,6 @@ class BannedPokemonsController extends Controller
         }
 
         $item->delete();
-        return response()->json(['Pokemon Deleted from banned list' => $name], 200);
+        return response()->json(['Pokemon removed from banned list' => $name], 200);
     }
 }
