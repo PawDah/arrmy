@@ -38,8 +38,6 @@ Routes są zorganizowane w grupach, co ułatwia kontrolę dostępu i utrzymanie 
 4. Utworz plik bazy danych oraz uruchom migracje bazy danych:
   ```bash
     touch database/database.sqlite
-    ```
-    ```bash
     php artisan migrate
     ```
 
