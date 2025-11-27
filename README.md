@@ -105,12 +105,12 @@ Nie zdązyłem zaimplementować kontrolera do dodawania custom pokemonów ale br
 
 ```bash
 # Pobierz zakazane Pokemony
-curl -X GET http://localhost:8000/banned -H "Authorization: Bearer <SECRET_KEY>"
+curl -X GET http://localhost:8000/banned -H "SUPER_SECRET_KEY: twoj_tajny_klucz""
 
 # Dodaj zakazanego Pokemona
 curl -X POST http://localhost:8000/banned \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer <SECRET_KEY>" \
+  -H "SUPER_SECRET_KEY: twoj_tajny_klucz" \
   -d '{"name":"Pikachu"}'
 
 # Pobierz informacje o Pokemonie
