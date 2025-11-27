@@ -10,7 +10,7 @@ Routes są zorganizowane w grupach, co ułatwia kontrolę dostępu i utrzymanie 
 
 - PHP >= 8.x  
 - Composer  
-- MySQL / PostgreSQL (lub inna baza danych obsługiwana przez Laravel)  
+- sqllite
 - Git  
 
 ---
@@ -35,7 +35,10 @@ Routes są zorganizowane w grupach, co ułatwia kontrolę dostępu i utrzymanie 
     Ustalenie SUPER_SECRET_KEY według własnego upodobania nalezy następnie w requestach wymagających autoryzacji wysyłać w nałówku
     ```
 
-4. Uruchom migracje bazy danych:
+4. Utworz plik bazy danych oraz uruchom migracje bazy danych:
+  ```bash
+    touch database/database.sqlite
+    ```
     ```bash
     php artisan migrate
     ```
